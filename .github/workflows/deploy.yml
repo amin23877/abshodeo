@@ -1,0 +1,45 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-abshodeo
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require SSH credentials
+        env:
+          HAS_HOST: ${{ secrets.SSH_HOST != '' }}
+          HAS_USER: ${{ secrets.SSH_USER != '' }}
+          HAS_KEY: ${{ secrets.SSH_PRIVATE_KEY != '' }}
+          HAS_PASSWORD: ${{ secrets.SSH_PASSWORD != '' }}
+        run: |
+          if [ "$HAS_HOST" != "true" ] || [ "$HAS_USER" != "true" ]; then
+            echo "Set repository secrets SSH_HOST and SSH_USER."
+            exit 1
+          fi
+          if [ "$HAS_KEY" != "true" ] && [ "$HAS_PASSWORD" != "true" ]; then
+            echo "Set repository secret SSH_PRIVATE_KEY (preferred) or SSH_PASSWORD."
+            exit 1
+          fi
+
+      - name: Deploy over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          password: ${{ secrets.SSH_PASSWORD }}
+          port: ${{ secrets.SSH_PORT || 22 }}
+          script: |
+            set -euo pipefail
+            cd /opt/abshodeo
+            git pull --ff-only origin master
+            test -f index.html
