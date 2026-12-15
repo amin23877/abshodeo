@@ -54,7 +54,14 @@ h2{font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.5;margin-bottom:
 /* nav */
 nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,13,18,.72);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;font-size:24px}
+.logo-mark{width:36px;height:36px;border-radius:10px;object-fit:contain;background:#0b0d12;box-shadow:0 0 24px rgba(217,178,95,.45),0 0 0 1px rgba(217,178,95,.25);flex-shrink:0}
+.logo-word{display:flex;flex-direction:column;line-height:1.15;gap:2px}
+.logo-fa{font-weight:900;font-size:1.05em;letter-spacing:.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 28px rgba(217,178,95,.25);filter:drop-shadow(0 1px 0 rgba(168,129,47,.35))}
+.logo-en{font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:lowercase;color:var(--gold);opacity:.85;font-family:Georgia,'Times New Roman',serif}
+.logo.logo-sm .logo-mark{width:26px;height:26px;border-radius:8px;box-shadow:0 0 16px rgba(217,178,95,.35)}
+.logo.logo-sm .logo-fa{font-size:16px}
+.logo.logo-sm .logo-en{font-size:8px;letter-spacing:.18em}
 .logo i{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;color:#2a1f08;font-style:normal;font-size:18px;box-shadow:0 0 24px rgba(217,178,95,.4)}
 .links{display:flex;gap:28px;color:var(--muted);font-size:15px}
 .links a:hover{color:var(--gold2)}
@@ -75,8 +82,7 @@ nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(
 .badges b{color:var(--gold2);font-weight:500}
 
 /* trading board mock */
-.board{background:linear-gradient(160deg,#171d2b,#0f131c);border:1px solid rgba(217,178,95,.25);border-radius:26px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03) inset;position:relative;animation:float 7s ease-in-out infinite}
-.board:before{content:"";position:absolute;inset:-1px;border-radius:26px;background:linear-gradient(135deg,rgba(244,220,155,.35),transparent 40%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:1px;pointer-events:none}
+.board{background:linear-gradient(160deg,#171d2b,#0f131c);border:none;border-radius:26px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03) inset;position:relative;animation:float 7s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-10px)}}
 .board-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:14px;color:var(--muted)}
 .live{display:flex;align-items:center;gap:7px;color:var(--green)}
@@ -90,7 +96,17 @@ nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(
 .settle{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
 .settle div{background:rgba(217,178,95,.07);border:1px solid rgba(217,178,95,.2);border-radius:14px;padding:10px;text-align:center;font-size:12px;color:var(--muted)}
 .settle b{display:block;color:var(--gold2);font-size:15px;margin-top:2px}
-.note{font-size:11px;color:#6b7386;text-align:center;margin-top:12px}
+.note{display:none}
+.board-body{position:relative;border-radius:18px;overflow:hidden;padding:8px;background:transparent;border:none;box-shadow:none}
+.board-glass{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:18px;text-decoration:none;border-radius:18px;color:inherit;border:none}
+.board-glass-veil{position:absolute;inset:0;border-radius:18px;pointer-events:none;border:none;background:rgba(8,10,16,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.board-glass-cta{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;text-align:center;max-width:280px;width:auto;background:transparent;border:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;transition:transform .25s}
+.board-glass:hover .board-glass-cta{transform:translateY(-2px)}
+.board-glass-kicker{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--gold);border:1px solid rgba(217,178,95,.4);padding:2px 10px;border-radius:99px;background:rgba(217,178,95,.1)}
+.board-glass-cta strong{font-size:20px;font-weight:800;color:var(--text);line-height:1.35;text-shadow:0 2px 16px rgba(0,0,0,.9),0 0 24px rgba(0,0,0,.7)}
+.board-glass-sub{font-size:13px;color:#c8d0e0;line-height:1.6;text-shadow:0 1px 12px rgba(0,0,0,.85)}
+.radar-btn{margin-top:6px;padding:14px 32px;font-size:17px;box-shadow:0 12px 36px rgba(217,178,95,.45);pointer-events:none}
+.board-glass:hover .radar-btn{box-shadow:0 16px 42px rgba(217,178,95,.55)}
 
 /* differentiators */
 .diff{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:50px}
@@ -193,7 +209,15 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-s
   .pc.pop,.pc.pop:hover{transform:none}
   .contact{padding:34px 24px}
 }
-@media(max-width:560px){.panel,.steps{grid-template-columns:1fr}section{padding:64px 0}.cmp div{padding:12px 14px;font-size:13px}}
+@media(max-width:560px){
+  .panel,.steps{grid-template-columns:1fr}
+  section{padding:64px 0}
+  .cmp div{padding:12px 14px;font-size:13px}
+  .radar-btn{width:auto;justify-content:center}
+  .board-glass{padding:14px}
+}
+
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -201,7 +225,10 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 
 <nav>
   <div class="wrap nav">
-    <a href="#top" class="logo"><i>◆</i><span class="gold">آبشده</span></a>
+    <a href="#top" class="logo">
+      <img src="assets/logo-header.png" alt="" class="logo-mark">
+      <span class="logo-word"><span class="logo-fa">آبشده</span><span class="logo-en">abshodeo</span></span>
+    </a>
     <div class="links">
       <a href="#why">چرا آبشده</a>
       <a href="#features">امکانات</a>
@@ -233,17 +260,27 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-s
     <div class="rv">
       <div class="board">
         <div class="board-h"><span>تابلوی خرید و فروش</span><span class="live">زنده</span></div>
-        <div class="row head"><span>محصول</span><span>شما می‌خرید</span><span>شما می‌فروشید</span></div>
-        <div class="row"><span class="n">طلای آبشده</span><span class="p buy" data-b="5120000">—</span><span class="p sell" data-b="5085000">—</span></div>
-        <div class="row"><span class="n">سکه امامی</span><span class="p buy" data-b="52800000">—</span><span class="p sell" data-b="52300000">—</span></div>
-        <div class="row"><span class="n">شمش طلا</span><span class="p buy" data-b="5150000">—</span><span class="p sell" data-b="5100000">—</span></div>
-        <div class="row"><span class="n">نقره</span><span class="p buy" data-b="68000">—</span><span class="p sell" data-b="65000">—</span></div>
-        <div class="settle">
-          <div>تسویه امروز<b>۲٫۴ گرم</b></div>
-          <div>تسویه فردا<b>۱٫۱ گرم</b></div>
-          <div>تسویه پس‌فردا<b>۰٫۵ گرم</b></div>
+        <div class="board-body">
+          <div class="row head"><span>محصول</span><span>شما می‌خرید</span><span>شما می‌فروشید</span></div>
+          <div class="row"><span class="n">طلای آبشده</span><span class="p buy" data-b="5120000">—</span><span class="p sell" data-b="5085000">—</span></div>
+          <div class="row"><span class="n">سکه امامی</span><span class="p buy" data-b="52800000">—</span><span class="p sell" data-b="52300000">—</span></div>
+          <div class="row"><span class="n">شمش طلا</span><span class="p buy" data-b="5150000">—</span><span class="p sell" data-b="5100000">—</span></div>
+          <div class="row"><span class="n">نقره</span><span class="p buy" data-b="68000">—</span><span class="p sell" data-b="65000">—</span></div>
+          <div class="settle">
+            <div>تسویه امروز<b>۲٫۴ گرم</b></div>
+            <div>تسویه فردا<b>۱٫۱ گرم</b></div>
+            <div>تسویه پس‌فردا<b>۰٫۵ گرم</b></div>
+          </div>
+          <a class="board-glass" href="https://radar.abshodeo.ir" target="_blank" rel="noopener noreferrer">
+            <span class="board-glass-veil" aria-hidden="true"></span>
+            <span class="board-glass-cta">
+              <span class="board-glass-kicker">رادار آبشده</span>
+              <strong>قیمت لحظه‌ای بازار</strong>
+              <span class="board-glass-sub">ارزان‌ترین تا گران‌ترین منابع، همین حالا</span>
+              <span class="btn gold-b radar-btn">مشاهده در رادار</span>
+            </span>
+          </a>
         </div>
-        <div class="note">اعداد این تابلو صرفا نمایشی است</div>
       </div>
     </div>
   </div>
@@ -331,7 +368,7 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-s
       <div class="shop"><img class="shop-logo" src="assets/shops/zarbaresh.png" alt=""><div><b>زربارش</b><small>تهران، بازار بزرگ</small></div></div>
       <div class="shop"><img class="shop-logo" src="assets/shops/ahmadi.jpeg" alt=""><div><b>طلای احمدی</b><small>کوهدشت لرستان</small></div></div>
       <div class="shop"><img class="shop-logo" src="assets/shops/ahvazi.jpg" alt=""><div><b>طلای اهوازی</b><small>اهواز، طالقانی</small></div></div>
-      <div class="shop"><i>ب</i><div><b>طلای برکتی</b><small>تهران، بازار بزرگ</small></div></div>
+      <div class="shop"><img class="shop-logo" src="assets/shops/jafar-barekati.png" alt=""><div><b>طلای برکتی</b><small>تهران، بازار بزرگ</small></div></div>
       <div class="shop"><img class="shop-logo" src="assets/shops/shayesteh.jpeg" alt=""><div><b>طلای شایسته</b><small>تهران، بازار بزرگ</small></div></div>
       <div class="shop"><img class="shop-logo" src="assets/shops/yousef-barekati.png" alt=""><div><b>طلای یوسف برکتی</b><small>تهران، بازار بزرگ</small></div></div>
     </div>
@@ -419,7 +456,10 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 
 <footer>
   <div class="wrap foot">
-    <span class="logo" style="font-size:18px"><i style="width:26px;height:26px;font-size:13px">◆</i><span class="gold">آبشده</span></span>
+    <span class="logo logo-sm">
+      <img src="assets/logo-header.png" alt="" class="logo-mark">
+      <span class="logo-word"><span class="logo-fa">آبشده</span><span class="logo-en">abshodeo</span></span>
+    </span>
     <span>میز معاملات دیجیتال طلافروشی‌ها — abshodeo</span>
     <span>© ۱۴۰۵ تمام حقوق محفوظ است</span>
   </div>
